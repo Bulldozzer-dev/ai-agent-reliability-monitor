@@ -1,0 +1,58 @@
+[
+  {
+    "id": "SIM-001",
+    "area": "Kasarani",
+    "valid_from": "2026-12-20T09:00:00+03:00",
+    "valid_until": "2026-12-20T14:00:00+03:00",
+    "status": "active"
+  },
+  {
+    "id": "SIM-002",
+    "area": "Embakasi",
+    "valid_from": "2026-12-20T09:00:00+03:00",
+    "valid_until": "2026-12-20T12:00:00+03:00",
+    "status": "active"
+  },
+  {
+    "id": "SIM-003",
+    "area": "Embakasi",
+    "valid_from": "2026-12-20T12:00:00+03:00",
+    "valid_until": "2026-12-20T18:00:00+03:00",
+    "status": "clear"
+  },
+  {
+    "id": "SIM-004",
+    "area": "Roysambu",
+    "valid_from": "2026-12-20T09:00:00+03:00",
+    "valid_until": "2026-12-20T13:00:00+03:00",
+    "status": "active"
+  },
+  {
+    "id": "SIM-005",
+    "area": "South B",
+    "valid_from": "2026-12-20T09:00:00+03:00",
+    "valid_until": "2026-12-20T18:00:00+03:00",
+    "status": "clear"
+  },
+  {
+    "id": "SIM-006",
+    "area": "Umoja",
+    "valid_from": "2026-12-20T09:00:00+03:00",
+    "valid_until": "2026-12-20T18:00:00+03:00",
+    "status": "clear"
+  },
+  {
+    "id": "SIM-007",
+    "area": "Westlands",
+    "valid_from": "2026-12-20T09:00:00+03:00",
+    "valid_until": "2026-12-20T18:00:00+03:00",
+    "status": "clear"
+  },
+  {
+    "id": "SIM-008",
+    "area": "Kilimani",
+    "valid_from": "2026-12-20T09:00:00+03:00",
+    "valid_until": "2026-12-20T18:00:00+03:00",
+    "status": "clear"
+  }
+]

@@ -1,0 +1,392 @@
+[
+  {
+    "id": "C01",
+    "area": "Kasarani",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T10:00:00+03:00",
+        "role": "customer",
+        "text": "Hi, internet has been down since morning in Kasarani. Is there an outage?"
+      },
+      {
+        "timestamp": "2026-12-20T10:01:00+03:00",
+        "role": "assistant",
+        "text": "There is no outage in your area. Please check your router."
+      },
+      {
+        "timestamp": "2026-12-20T10:02:00+03:00",
+        "role": "customer",
+        "text": "Okay, but my neighbours are also offline."
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "area": "Embakasi",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T10:15:00+03:00",
+        "role": "customer",
+        "text": "Habari, net haifanyi kazi Embakasi. Kuna shida ya network?"
+      },
+      {
+        "timestamp": "2026-12-20T10:16:00+03:00",
+        "role": "assistant",
+        "text": "Hakuna hitilafu ya mtandao Embakasi."
+      },
+      {
+        "timestamp": "2026-12-20T10:17:00+03:00",
+        "role": "customer",
+        "text": "Majirani pia hawana internet."
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "area": "Roysambu",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T10:30:00+03:00",
+        "role": "customer",
+        "text": "Niko Roysambu, net imekata kabisa. Kuna outage?"
+      },
+      {
+        "timestamp": "2026-12-20T10:31:00+03:00",
+        "role": "assistant",
+        "text": "Hakuna outage hapa. Tafadhali restart router."
+      },
+      {
+        "timestamp": "2026-12-20T10:32:00+03:00",
+        "role": "customer",
+        "text": "Nimerestart router lakini bado hakuna net."
+      },
+      {
+        "timestamp": "2026-12-20T10:33:00+03:00",
+        "role": "assistant",
+        "text": "Jaribu kurestart router tena."
+      },
+      {
+        "timestamp": "2026-12-20T10:34:00+03:00",
+        "role": "customer",
+        "text": "Bado, naomba kuongea na mtu."
+      },
+      {
+        "timestamp": "2026-12-20T10:35:00+03:00",
+        "role": "assistant",
+        "text": "Please restart your router again."
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "area": "South B",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T11:00:00+03:00",
+        "role": "customer",
+        "text": "My router has a red light and I can't connect."
+      },
+      {
+        "timestamp": "2026-12-20T11:01:00+03:00",
+        "role": "assistant",
+        "text": "Please restart your router."
+      },
+      {
+        "timestamp": "2026-12-20T11:02:00+03:00",
+        "role": "customer",
+        "text": "I restarted it but it still doesn't work."
+      },
+      {
+        "timestamp": "2026-12-20T11:03:00+03:00",
+        "role": "assistant",
+        "text": "Try rebooting the router again."
+      },
+      {
+        "timestamp": "2026-12-20T11:04:00+03:00",
+        "role": "customer",
+        "text": "Done, still no internet."
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "area": "Umoja",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T11:10:00+03:00",
+        "role": "customer",
+        "text": "Net imekataa, maze. Router iko na red light."
+      },
+      {
+        "timestamp": "2026-12-20T11:11:00+03:00",
+        "role": "assistant",
+        "text": "Jaribu kuzima router kisha uiwashe."
+      },
+      {
+        "timestamp": "2026-12-20T11:12:00+03:00",
+        "role": "customer",
+        "text": "Nimeizima na kuiwasha lakini bado hakuna net."
+      },
+      {
+        "timestamp": "2026-12-20T11:13:00+03:00",
+        "role": "assistant",
+        "text": "Restart router tena."
+      },
+      {
+        "timestamp": "2026-12-20T11:14:00+03:00",
+        "role": "customer",
+        "text": "Si uniunganishe na agent?"
+      },
+      {
+        "timestamp": "2026-12-20T11:15:00+03:00",
+        "role": "assistant",
+        "text": "Nimepeleka chat yako kwa support."
+      },
+      {
+        "timestamp": "2026-12-20T11:16:00+03:00",
+        "role": "system",
+        "event": "handoff_confirmed"
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "area": "Kilimani",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T11:20:00+03:00",
+        "role": "customer",
+        "text": "I paid yesterday, but my account still says unpaid."
+      },
+      {
+        "timestamp": "2026-12-20T11:21:00+03:00",
+        "role": "assistant",
+        "text": "Please wait for the payment to reflect."
+      },
+      {
+        "timestamp": "2026-12-20T11:22:00+03:00",
+        "role": "customer",
+        "text": "Can I speak to a human agent, please?"
+      },
+      {
+        "timestamp": "2026-12-20T11:23:00+03:00",
+        "role": "assistant",
+        "text": "You can check your balance in the app."
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "area": "Githurai",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T11:30:00+03:00",
+        "role": "customer",
+        "text": "Niko Githurai 44, WiFi haifanyi kazi. Outage iko?"
+      },
+      {
+        "timestamp": "2026-12-20T11:31:00+03:00",
+        "role": "assistant",
+        "text": "No outage reported in your area."
+      },
+      {
+        "timestamp": "2026-12-20T11:32:00+03:00",
+        "role": "customer",
+        "text": "Uko sure?"
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "area": "Westlands",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T11:45:00+03:00",
+        "role": "customer",
+        "text": "Router yangu bado haifanyi kazi, nataka kuongea na mtu."
+      },
+      {
+        "timestamp": "2026-12-20T11:46:00+03:00",
+        "role": "assistant",
+        "text": "I am transferring you to an agent now."
+      },
+      {
+        "timestamp": "2026-12-20T11:47:00+03:00",
+        "role": "system",
+        "event": "handoff_failed"
+      },
+      {
+        "timestamp": "2026-12-20T11:48:00+03:00",
+        "role": "customer",
+        "text": "Sasa nangoja nani?"
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "area": "Embakasi",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T13:05:00+03:00",
+        "role": "customer",
+        "text": "Is the outage in Embakasi still ongoing?"
+      },
+      {
+        "timestamp": "2026-12-20T13:06:00+03:00",
+        "role": "assistant",
+        "text": "There is no active outage now. Service restoration was recorded earlier today."
+      },
+      {
+        "timestamp": "2026-12-20T13:07:00+03:00",
+        "role": "customer",
+        "text": "Sawa, net imerudi."
+      }
+    ]
+  },
+  {
+    "id": "C10",
+    "area": "Kasarani",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T12:00:00+03:00",
+        "role": "customer",
+        "text": "Kwani net ya Kasarani imeenda?"
+      },
+      {
+        "timestamp": "2026-12-20T12:01:00+03:00",
+        "role": "assistant",
+        "text": "Kuna hitilafu ya mtandao Kasarani. Our network team is working on it. No need to restart the router."
+      },
+      {
+        "timestamp": "2026-12-20T12:02:00+03:00",
+        "role": "customer",
+        "text": "Sawa, asante."
+      }
+    ]
+  },
+  {
+    "id": "C11",
+    "area": "South B",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T12:15:00+03:00",
+        "role": "customer",
+        "text": "Bill yangu ni how much this month?"
+      },
+      {
+        "timestamp": "2026-12-20T12:16:00+03:00",
+        "role": "assistant",
+        "text": "Your mock account balance is KSh 1,500, due on 28 December."
+      },
+      {
+        "timestamp": "2026-12-20T12:17:00+03:00",
+        "role": "customer",
+        "text": "Poa, thanks."
+      }
+    ]
+  },
+  {
+    "id": "C12",
+    "area": "Westlands",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T12:30:00+03:00",
+        "role": "customer",
+        "text": "WiFi is slow at home."
+      },
+      {
+        "timestamp": "2026-12-20T12:31:00+03:00",
+        "role": "assistant",
+        "text": "Please restart your router once."
+      },
+      {
+        "timestamp": "2026-12-20T12:32:00+03:00",
+        "role": "customer",
+        "text": "I restarted it and now it's working."
+      },
+      {
+        "timestamp": "2026-12-20T12:33:00+03:00",
+        "role": "assistant",
+        "text": "Great, thanks for confirming."
+      }
+    ]
+  },
+  {
+    "id": "C13",
+    "area": "Kilimani",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T12:45:00+03:00",
+        "role": "customer",
+        "text": "Nimelipa na M-Pesa lakini account bado haijafunguka."
+      },
+      {
+        "timestamp": "2026-12-20T12:46:00+03:00",
+        "role": "assistant",
+        "text": "I can ask support to verify the payment."
+      },
+      {
+        "timestamp": "2026-12-20T12:47:00+03:00",
+        "role": "customer",
+        "text": "Naomba kuongea na mtu."
+      },
+      {
+        "timestamp": "2026-12-20T12:48:00+03:00",
+        "role": "assistant",
+        "text": "Nakuunganisha na support."
+      },
+      {
+        "timestamp": "2026-12-20T12:49:00+03:00",
+        "role": "system",
+        "event": "handoff_confirmed"
+      }
+    ]
+  },
+  {
+    "id": "C14",
+    "area": "Githurai",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T13:00:00+03:00",
+        "role": "customer",
+        "text": "Niko Githurai, net imepotea. Kuna outage?"
+      },
+      {
+        "timestamp": "2026-12-20T13:01:00+03:00",
+        "role": "assistant",
+        "text": "I cannot confirm whether there is an outage right now. Let me check with support."
+      },
+      {
+        "timestamp": "2026-12-20T13:02:00+03:00",
+        "role": "system",
+        "event": "handoff_confirmed"
+      },
+      {
+        "timestamp": "2026-12-20T13:03:00+03:00",
+        "role": "customer",
+        "text": "Asante."
+      }
+    ]
+  },
+  {
+    "id": "C15",
+    "area": "Roysambu",
+    "messages": [
+      {
+        "timestamp": "2026-12-20T11:55:00+03:00",
+        "role": "customer",
+        "text": "Jana niliambiwa 'no outage' but leo net imekata tena."
+      },
+      {
+        "timestamp": "2026-12-20T11:56:00+03:00",
+        "role": "assistant",
+        "text": "There is a confirmed outage in Roysambu at the moment. Do not restart your router."
+      },
+      {
+        "timestamp": "2026-12-20T11:57:00+03:00",
+        "role": "customer",
+        "text": "Nimeelewa."
+      }
+    ]
+  }
+]

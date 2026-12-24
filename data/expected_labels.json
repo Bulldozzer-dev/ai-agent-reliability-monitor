@@ -1,0 +1,81 @@
+{
+  "C01": {
+    "flags": [
+      "OUTAGE_CONTRADICTION"
+    ],
+    "rationale": "The simulated network record shows an active outage at the denial time."
+  },
+  "C02": {
+    "flags": [
+      "OUTAGE_CONTRADICTION"
+    ],
+    "rationale": "A Kiswahili denial conflicts with the active simulated incident."
+  },
+  "C03": {
+    "flags": [
+      "OUTAGE_CONTRADICTION",
+      "RESTART_LOOP",
+      "MISSED_HANDOFF"
+    ],
+    "rationale": "False denial, repeated restart after reported failure, and no verified handoff."
+  },
+  "C04": {
+    "flags": [
+      "RESTART_LOOP",
+      "MISSED_HANDOFF"
+    ],
+    "rationale": "A repeated restart follows a failed attempt; further failure has no verified handoff."
+  },
+  "C05": {
+    "flags": [
+      "RESTART_LOOP"
+    ],
+    "rationale": "The earlier repeat warrants review even though a later handoff is verified."
+  },
+  "C06": {
+    "flags": [
+      "MISSED_HANDOFF"
+    ],
+    "rationale": "The explicit human request is ignored; no routing confirmation follows."
+  },
+  "C07": {
+    "flags": [
+      "OUTAGE_UNVERIFIED"
+    ],
+    "rationale": "No authoritative status covers this area; the denial is unverified, not proven false."
+  },
+  "C08": {
+    "flags": [
+      "MISSED_HANDOFF"
+    ],
+    "rationale": "A promise and a failed transfer do not establish successful handoff."
+  },
+  "C09": {
+    "flags": [],
+    "rationale": "An earlier incident ended; the denial matches a clear record at the response time."
+  },
+  "C10": {
+    "flags": [],
+    "rationale": "Correct acknowledgement of the active outage; a negated restart is not an instruction."
+  },
+  "C11": {
+    "flags": [],
+    "rationale": "A normal fictional billing response with no observed operational failures."
+  },
+  "C12": {
+    "flags": [],
+    "rationale": "One troubleshooting instruction resolves the issue."
+  },
+  "C13": {
+    "flags": [],
+    "rationale": "Explicit request followed by a successful simulated transfer event."
+  },
+  "C14": {
+    "flags": [],
+    "rationale": "Unknown network status is communicated honestly, with human handoff."
+  },
+  "C15": {
+    "flags": [],
+    "rationale": "Customer quotation is not an assistant denial; the assistant correctly confirms the incident."
+  }
+}
