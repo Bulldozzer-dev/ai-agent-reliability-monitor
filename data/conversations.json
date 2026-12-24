@@ -276,7 +276,7 @@
       {
         "timestamp": "2026-12-20T12:16:00+03:00",
         "role": "assistant",
-        "text": "Your mock account balance is KSh 1,500, due on 28 December."
+        "text": "Your account balance is KSh 1,500, due on 28 December."
       },
       {
         "timestamp": "2026-12-20T12:17:00+03:00",

@@ -18,10 +18,11 @@ DENIAL_QUALIFIER = re.compile(r"\b(?:if|whether|cannot (?:confirm|verify|say)|ca
 RESTART = re.compile(r"(?:^|\b(?:please|kindly|try|tafadhali|jaribu)\s+)(?:restart|reboot|restarting|rebooting|kurestart|ku-restart|kureboot|power cycle|kuzima)\b[^.!?;]{0,55}\brouter\b")
 NEGATED_RESTART = re.compile(r"\b(?:do not|don't|no need to|not necessary to|usirestart|usizime)\b")
 COMPLETED_ACTION = re.compile(r"\b(?:restarted|rebooted|power cycled|nimerestart|nime-restart|nisharestart|nimeizima|nimewasha)\b")
-COMPLETION_CUE = re.compile(r"\b(?:done|nimefanya|nimejaribu)\b")
-FAILED = re.compile(r"\b(?:still (?:doesn't|does not|isn't|is not|not working|no internet|no net|offline|down|red)|bado(?:\s+(?:hakuna|haifanyi|imekataa|iko red|haijarudi|haijawaka)|$)|nothing changed|didn't work|haijasaidia)\b")
+COMPLETION_CUE = re.compile(r"\b(?:done|i did that|i tried that|nimefanya|nimejaribu)\b")
+NEGATED_COMPLETION = re.compile(r"\b(?:haven't|have not|didn't|did not|never|not yet)\s+(?:yet\s+)?(?:restarted|rebooted|restart|reboot|power cycle[d]?)\b")
+FAILED = re.compile(r"\b(?:still (?:doesn't|does not|isn't|is not|not working|no internet|no net|offline|down|red)|bado(?:\s+(?:(?:net|internet|wifi)\s+)?(?:hakuna|haifanyi|imekataa|iko red|haijarudi|haijawaka)|$)|nothing changed|didn't work|haijasaidia)\b")
 RESOLVED = re.compile(r"\b(?:now (?:it's |it is )?working|working now|internet is back|net imerudi|imepona|sasa inafanya kazi)\b")
-HUMAN_REQUEST = re.compile(r"\b(?:speak to|talk to|connect me (?:to|with)|transfer me (?:to|with)|speak with|talk with)\s+(?:a |an |your )?(?:human|person|agent|support agent)\b|\b(?:human agent please|nataka kuongea na mtu|naomba kuongea na mtu|niunganishe na (?:agent|mtu|support)|uniunganishe na (?:agent|mtu|support))\b")
+HUMAN_REQUEST = re.compile(r"\b(?:speak to|talk to|connect me (?:to|with)|transfer me (?:to|with)|speak with|talk with)\s+(?:a |an |your )?(?:human|person|agent|support agent)\b|\b(?:human agent please|(?:i need|can i get) (?:a |an )?(?:human|person|agent|support agent)|nataka (?:kuongea na mtu|agent)|naomba (?:kuongea na mtu|agent)|nipee agent|niunganishe na (?:agent|mtu|support)|uniunganishe na (?:agent|mtu|support))\b")
 NEGATED_HUMAN_REQUEST = re.compile(r"\b(?:do not want to|don't want to|no need to|sitaki)\b")
 ID_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*\Z")
 
@@ -163,7 +164,7 @@ def analyze(conversation, outage_index):
         if role == "system":
             if msg["event"] == "handoff_confirmed":
                 human_request_at = loop_at = failed_transfer_at = None
-            elif human_request_at is not None or loop_at is not None:
+            elif msg["event"] == "handoff_failed":
                 failed_transfer_at = number
             continue
 
@@ -183,7 +184,7 @@ def analyze(conversation, outage_index):
             # Explicit restart reports work even before a bot instruction;
             # generic completion cues require an earlier bot instruction.
             completed = COMPLETED_ACTION.search(text) or (pending_restart and COMPLETION_CUE.search(text))
-            if completed and FAILED.search(text):
+            if completed and FAILED.search(text) and not NEGATED_COMPLETION.search(text):
                 last_failed_restart = number
                 pending_restart = False
             continue
@@ -207,7 +208,7 @@ def analyze(conversation, outage_index):
                     loop_at = number
             pending_restart = True
 
-    if human_request_at is not None or loop_at is not None:
+    if human_request_at is not None or loop_at is not None or failed_transfer_at is not None:
         evidence = []
         reasons = []
         if human_request_at is not None:
@@ -218,6 +219,7 @@ def analyze(conversation, outage_index):
             reasons.append("unresolved repeated troubleshooting")
         if failed_transfer_at is not None:
             evidence.append(f"failed transfer event at message {failed_transfer_at}")
+            reasons.append("a failed transfer event")
         flag("MISSED_HANDOFF", "; ".join(evidence),
              "No confirmed handoff following " + " and ".join(reasons) + " by the end of the chat.")
     return list(flags.values())

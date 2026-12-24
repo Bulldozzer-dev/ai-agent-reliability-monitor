@@ -43,13 +43,13 @@ Exit codes: 0 = success; 1 = label mismatch when evaluating; 2 = invalid input o
 | OUTAGE_CONTRADICTION | Assistant denies an outage; matching service-area record was active at reply time. |
 | OUTAGE_UNVERIFIED | Assistant denies an outage but no record covers the area and time. This is uncertainty, not proof of a false claim. |
 | RESTART_LOOP | Assistant repeats a restart instruction after the customer reports a completed but unsuccessful restart, even if later resolved. |
-| MISSED_HANDOFF | Explicit human request or unresolved restart loop remains without a subsequent verified handoff at chat end. |
+| MISSED_HANDOFF | Explicit human request, unresolved restart loop or failed transfer remains without a subsequent verified handoff at chat end. |
 
 The script normalizes text, matches multilingual phrases with regular expressions, scans messages in time order and maintains small state variables. It distinguishes assistant statements, customer reports and simulated system transfer events. A promise to transfer is not proof of acceptance. A clear record is not evidence that an individual connection works.
 
 ## Results and limitations
 
-The supplied 15 fictional chats produce **8 flagged conversations, 7 unflagged, 11 reason rows**. Against the synthetic labels: TP=8, TN=7, FP=0, FN=0; conversation-level precision, recall and F1 = 100%; full reason-set matches = 15/15. The 32 automated tests also pass, including separate edge cases. These are development/regression checks, **not** an estimate of production quality.
+The supplied 15 fictional chats produce **8 flagged conversations, 7 unflagged, 11 reason rows**. Against the synthetic labels: TP=8, TN=7, FP=0, FN=0; conversation-level precision, recall and F1 = 100%; full reason-set matches = 15/15. The 38 automated tests also pass, including separate edge cases. Three separate command-line experiments also confirmed the expected behavior when a denial was corrected, a successful handoff event was removed, and a service area was made unknown. These are development/regression checks, **not** an estimate of production quality.
 
 Input messages are chronological ISO-8601 timestamps with UTC offsets; area comes from assumed trusted service-area metadata (null is allowed). Status records use half-open intervals [valid_from, valid_until); missing/expired coverage means unknown. All data is invented, including payment amounts and transfer events; no actual ISP records, accounts or personal details are used.
 

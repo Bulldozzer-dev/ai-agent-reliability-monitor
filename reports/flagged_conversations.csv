@@ -9,4 +9,4 @@ C04,MISSED_HANDOFF,restart loop at message 4,No confirmed handoff following unre
 C05,RESTART_LOOP,messages 3 and 4,Assistant requested another restart after the customer reported a failed restart.
 C06,MISSED_HANDOFF,human request at message 3,No confirmed handoff following explicit customer request by the end of the chat.
 C07,OUTAGE_UNVERIFIED,message 2,Assistant denied an outage without a matching time-valid network record.
-C08,MISSED_HANDOFF,human request at message 1; failed transfer event at message 3,No confirmed handoff following explicit customer request by the end of the chat.
+C08,MISSED_HANDOFF,human request at message 1; failed transfer event at message 3,No confirmed handoff following explicit customer request and a failed transfer event by the end of the chat.

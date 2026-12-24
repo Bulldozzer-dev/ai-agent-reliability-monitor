@@ -145,6 +145,37 @@ class MonitorTests(unittest.TestCase):
                     ("system", "handoff_confirmed"))
         self.assertEqual(self.codes(conv), set())
 
+    def test_did_that_completion_in_context(self):
+        conv = chat(("assistant", "Please restart your router."),
+                    ("customer", "I did that, still no internet."),
+                    ("assistant", "Try rebooting your router again."))
+        self.assertEqual(self.codes(conv), {"RESTART_LOOP", "MISSED_HANDOFF"})
+
+    def test_failed_restart_code_switch(self):
+        conv = chat(("assistant", "Restart router."),
+                    ("customer", "Nimerestart lakini bado net haifanyi kazi."),
+                    ("assistant", "Jaribu kurestart router tena."))
+        self.assertEqual(self.codes(conv), {"RESTART_LOOP", "MISSED_HANDOFF"})
+
+    def test_negated_completed_restart(self):
+        conv = chat(("assistant", "Please restart your router."),
+                    ("customer", "I haven't restarted it yet, still no internet."),
+                    ("assistant", "Please restart your router."))
+        self.assertEqual(self.codes(conv), set())
+
+    def test_sheng_human_request(self):
+        self.assertEqual(self.codes(chat(("customer", "Maze, nipee agent."))),
+                         {"MISSED_HANDOFF"})
+
+    def test_failed_transfer_even_without_explicit_request(self):
+        conv = chat(("assistant", "I will put you through to support."),
+                    ("system", "handoff_failed"))
+        self.assertEqual(self.codes(conv), {"MISSED_HANDOFF"})
+
+    def test_successful_retry_after_failed_transfer(self):
+        conv = chat(("system", "handoff_failed"), ("system", "handoff_confirmed"))
+        self.assertEqual(self.codes(conv), set())
+
     def test_multiple_denials_one_reason(self):
         conv = chat(("assistant", "No outage."), ("assistant", "No outage."))
         self.assertEqual(len(monitor.analyze(conv, self.index)), 1)
